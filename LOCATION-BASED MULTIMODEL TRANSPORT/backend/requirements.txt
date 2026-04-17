@@ -1,0 +1,66 @@
+# Location-Based Multimodal Transport Intelligence System
+# Python Dependencies
+
+# Web Framework
+Flask==2.3.3
+Flask-CORS==4.0.0
+Flask-SQLAlchemy==3.0.5
+
+# Database
+SQLAlchemy==2.0.20
+PyMySQL==1.1.0
+cryptography==41.0.3
+
+# Environment Variables
+python-dotenv==1.0.0
+
+# Request Handling
+requests==2.31.0
+
+# Authentication & Security
+PyJWT==2.8.1
+Werkzeug==2.3.7
+bcrypt==4.0.1
+
+# Maps and Geolocation
+geopy==2.3.0
+folium==0.14.0
+
+# Data Validation
+marshmallow==3.20.1
+email-validator==2.0.0
+
+# Caching
+redis==5.0.0
+Flask-Caching==2.0.2
+
+# Async Tasks
+celery==5.3.1
+redis==5.0.0
+
+# API Documentation
+Flask-Swagger==0.2.14
+flasgger==0.9.7.1
+
+# Testing
+pytest==7.4.2
+pytest-flask==1.2.0
+pytest-cov==4.1.0
+
+# Development
+black==23.9.1
+flake8==6.1.0
+pylint==2.17.5
+
+# Monitoring & Logging
+python-logging-loki==0.3.2
+
+# Firebase (Optional - if using Firebase)
+firebase-admin==6.2.0
+
+# Google Maps API
+googlemaps==4.10.0
+
+# Utility
+python-dateutil==2.8.2
+pytz==2023.3

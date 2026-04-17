@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Location-Based Multimodal Transport Intelligence System</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Leaflet Map Library -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-location-dot"></i>
+                    <h1>Transport Intelligence</h1>
+                </div>
+                <nav class="nav">
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-section="dashboard">Dashboard</a></li>
+                        <li><a href="#" class="nav-link" data-section="routes">My Routes</a></li>
+                        <li><a href="#" class="nav-link" data-section="compare">Compare Routes</a></li>
+                        <li><a href="#" class="nav-link" data-section="settings">Settings</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="dashboard-grid">
+                    <!-- Map Panel -->
+                    <div class="map-panel">
+                        <div id="map"></div>
+                    </div>
+
+                    <!-- Control Panel -->
+                    <aside class="control-panel">
+                        <h2>Route Planner</h2>
+                        
+                        <!-- Location Input -->
+                        <div class="input-group">
+                            <label for="startLocation">Starting Location</label>
+                            <input 
+                                type="text" 
+                                id="startLocation" 
+                                placeholder="Enter start location"
+                                class="location-input"
+                            >
+                            <button class="btn-icon" id="currentLocationBtn" title="Use current location">
+                                <i class="fas fa-location-crosshairs"></i>
+                            </button>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="endLocation">Destination</label>
+                            <input 
+                                type="text" 
+                                id="endLocation" 
+                                placeholder="Enter destination"
+                                class="location-input"
+                            >
+                        </div>
+
+                        <!-- Transport Mode Selection -->
+                        <div class="input-group">
+                            <label for="transportMode">Transport Mode</label>
+                            <div class="transport-modes">
+                                <button class="transport-btn active" data-mode="1" title="Bus">
+                                    <i class="fas fa-bus"></i>
+                                    <span>Bus</span>
+                                </button>
+                                <button class="transport-btn" data-mode="2" title="Metro">
+                                    <i class="fas fa-train-subway"></i>
+                                    <span>Metro</span>
+                                </button>
+                                <button class="transport-btn" data-mode="3" title="Taxi">
+                                    <i class="fas fa-taxi"></i>
+                                    <span>Taxi</span>
+                                </button>
+                                <button class="transport-btn" data-mode="4" title="Bike">
+                                    <i class="fas fa-person-biking"></i>
+                                    <span>Bike</span>
+                                </button>
+                                <button class="transport-btn" data-mode="5" title="Walk">
+                                    <i class="fas fa-person-walking"></i>
+                                    <span>Walk</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Search Button -->
+                        <button class="btn btn-primary" id="searchRouteBtn">
+                            <i class="fas fa-search"></i> Find Routes
+                        </button>
+
+                        <!-- Route Results -->
+                        <div id="routeResults" class="route-results" style="display: none;">
+                            <h3>Route Options</h3>
+                            <div id="resultsList"></div>
+                        </div>
+
+                        <!-- Nearby Stations -->
+                        <div class="nearby-stations">
+                            <h3>Nearby Stations</h3>
+                            <div id="stationsList"></div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- My Routes Section -->
+            <section id="routes" class="section">
+                <div class="section-header">
+                    <h2>My Routes</h2>
+                </div>
+                <div id="userRoutesList" class="routes-list">
+                    <p>No routes yet. Create your first route!</p>
+                </div>
+            </section>
+
+            <!-- Compare Routes Section -->
+            <section id="compare" class="section">
+                <div class="section-header">
+                    <h2>Compare Transport Modes</h2>
+                </div>
+                <div class="compare-container">
+                    <div class="input-group">
+                        <label for="compareStart">Starting Location</label>
+                        <input type="text" id="compareStart" placeholder="Enter start location">
+                    </div>
+                    <div class="input-group">
+                        <label for="compareEnd">Destination</label>
+                        <input type="text" id="compareEnd" placeholder="Enter destination">
+                    </div>
+                    <button class="btn btn-primary" id="compareBtn">Compare Routes</button>
+                    <div id="comparisonResults" class="comparison-table"></div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="section">
+                <div class="section-header">
+                    <h2>Settings</h2>
+                </div>
+                <div class="settings-container">
+                    <div class="setting-group">
+                        <h3>Preferences</h3>
+                        <label>
+                            <input type="checkbox" id="darkMode" checked> Dark Mode
+                        </label>
+                        <label>
+                            <input type="checkbox" id="showTraffic"> Show Traffic
+                        </label>
+                        <label>
+                            <input type="checkbox" id="notifications"> Enable Notifications
+                        </label>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Transport Intelligence System. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
